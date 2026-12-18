@@ -51,6 +51,37 @@ header{min-height:64px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16
 .ch h2{font-size:20px;display:flex;align-items:center;gap:8px}
 .ch .hint{color:var(--sub);font-size:13px}
 .badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--sub)}
+/* calc */
+.calc{background:linear-gradient(120deg,#24305e,#3a4a8c 60%,#5b4b9a);color:#fff}
+.calc .ch h2{color:#fff}.calc .ch .hint{color:#c9cfee}
+.cin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cin .money{position:relative;flex:1 1 280px;max-width:420px}
+.cin input{font-size:24px;font-weight:800;height:58px;padding:0 52px 0 18px;border:0;border-radius:12px;background:#fff;color:#1b2131;text-align:right}
+.cin .money span{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#6b7385;font-weight:700}
+.cin button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);min-height:44px;font-weight:600}
+.cin select{width:auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.cin select option{color:#1b2131}
+.csum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.csum div{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px}
+.csum span{display:block;font-size:13px;color:#c9cfee;font-weight:600}
+.csum b{font-size:22px;font-weight:800}
+.ctab{margin-top:14px;display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1.7fr);gap:12px;align-items:center;background:#fff;color:#1b2131;border-radius:12px;padding:14px 18px}
+.crow.h{background:transparent;color:#c9cfee;font-size:12.5px;font-weight:700;padding:0 18px}
+.crow .n b{font-size:16px;font-weight:800;display:block}.crow .n small{font-size:12.5px;color:#6b7385}
+.crow .q b{font-size:20px;font-weight:800;color:#c7282e}.crow .q small{display:block;font-size:12.5px;color:#6b7385}
+.crow .t{font-size:13px;color:#4b5263;line-height:1.5}
+.crow .w{font-weight:800}
+.crow .wh{display:block;color:#1f56c0;font-weight:800;margin:4px 0 2px}
+.crow .tb1,.crow .tb2{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}.crow .tb1{background:#e5484d}.crow .tb2{background:#2f6fe4}
+.crow .pl{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}.crow .pl em{font-style:normal;font-weight:700;font-size:12.5px}.crow .pl .g{color:#c7282e}.crow .pl .l{color:#1f56c0}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:4px}.seg button{background:transparent;border:0;min-height:40px;padding:0 18px;font-weight:700;color:#dfe3fa}.seg button.on{background:#fff;color:#24305e}
+.cmode{margin:14px 0 0;font-size:14px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;line-height:1.55}.cmode b{color:#ffcf6b}
+.cpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}.cpl div{border-radius:14px;padding:14px 18px;background:#fff}.cpl span{display:block;font-size:13px;font-weight:700;color:#6b7385}.cpl b{display:block;font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.25}.cpl small{font-size:13px;font-weight:600;color:#6b7385}.cpl .g b{color:#c7282e}.cpl .l b{color:#1f56c0}
+@media(max-width:600px){.cpl{grid-template-columns:minmax(0,1fr)}.cpl b{font-size:24px}}
+.cnote{margin:12px 0 0;font-size:12.5px;color:#c9cfee}
+@media(max-width:900px){.crow.h{display:none}.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crow .n,.crow .t{grid-column:1/-1}.crow>div::before{content:attr(data-l);display:block;font-size:12px;color:#6b7385;font-weight:600}.crow .n::before{display:none}}
+@media(max-width:600px){.csum{gap:8px}.csum div{padding:10px}.csum span{font-size:11.5px}.csum b{font-size:15px}.cin input{font-size:20px}}
 /* picks */
 .picks{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
 @media(max-width:1100px){.picks{grid-template-columns:minmax(0,1fr)}}
@@ -96,7 +127,7 @@ header{min-height:64px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16
 .vd p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.6;word-break:keep-all}
 @media(max-width:900px){.mx{grid-template-columns:minmax(0,1fr)}.mx .th{display:none}.tr{display:block}.tr>div{border-left:0;padding:14px 16px}.tr>div:first-child{border-top:8px solid var(--soft)}.cell::before{content:attr(data-t);display:block;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:6px}}
 /* bottom */
-.bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:1000px){.bottom{grid-template-columns:minmax(0,1fr)}}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
@@ -163,6 +194,17 @@ footer{padding:0 16px 24px}
 
 <div class="wrap">
   <div class="tiles" id="tiles"></div>
+
+  <section class="card calc" id="calc">
+    <div class="ch"><h2>내가 가진 금액은?</h2><span class="hint">금액과 투자 방식을 고르면 매수 수량과 언제 팔지까지 계산합니다</span></div>
+    <div class="cin">
+      <label class="money" style="display:block"><input id="amt" inputmode="numeric" placeholder="예: 10,000,000" aria-label="투자할 금액"><span>원</span></label>
+      <button type="button" data-a="1000000">100만</button><button type="button" data-a="5000000">500만</button><button type="button" data-a="10000000">1,000만</button><button type="button" data-a="30000000">3,000만</button>
+      <div class="seg" id="style" role="radiogroup" aria-label="투자 방식"><button type="button" data-s="short">단타</button><button type="button" data-s="long" class="on">장기</button><button type="button" data-s="wait">관망</button></div>
+      <select id="cash" aria-label="남겨 둘 현금 비중"><option value="0.3">현금 30% 남기기</option><option value="0.4" selected>현금 40% 남기기</option><option value="0.5">현금 50% 남기기</option></select>
+    </div>
+    <div id="cout"></div>
+  </section>
 
   <section class="card">
     <div class="ch"><h2 id="picksTitle">다음 주 추천 3종목</h2><span class="hint">세 팀 토론 종합 · 카드를 누르면 상세</span></div>
@@ -237,7 +279,7 @@ function drawPicks(){
     <p>${esc(x.why)}</p>
     <div class="when"><div class="b"><b>매수 시점</b>${esc(x.buyWhen||'-')}</div><div class="s"><b>매도 시점</b>${esc(x.sellWhen||'-')}</div></div></div>`}).join('')
     :'<div class="empty">세 팀 토론이 끝나면 추천 종목과 매수·매도 시점이 여기에 올라옵니다.</div>';
-  $('next').innerHTML=meta.next?'<b>관망·보류</b> '+esc(meta.next):'';
+  drawCalc&&setTimeout(drawCalc);$('next').innerHTML=meta.next?'<b>관망·보류</b> '+esc(meta.next):'';
 }
 function drawMx(){
   const list=[...stocks].sort((a,b)=>(a.order??99)-(b.order??99));
@@ -261,7 +303,49 @@ function drawFeed(){
     return`<li><div class="meta"><span class="k ${k}">${esc(n.kind)}</span><span>${esc(nm(n.target))}</span><span>${esc(fmt(n.at))}</span>${n.status==='반영됨'?'<span class="badge">팀 반영됨</span>':''}<button class="lnk" data-del="${esc(n.id)}" type="button">지우기</button></div>
     <div class="txt">${esc(n.text)}</div>${n.answer?`<div class="ans">${esc(n.answer)}${src?'<div>'+src+'</div>':''}</div>`:(n.status==='답변 중'?'<div class="ans">답변 작성 중…</div>':'')}</li>`}).join('');
 }
-function drawAll(){drawHead();drawPicks();drawMx();drawTl();drawFeed()}
+
+const ALLOC={samsung:{w:.5,first:1/3,firstTxt:'이번 주(12/21~30) 1/3 매수',rest:'1월 초 실적 후 1/3, 외국인 3일 순매수·FOMC 후 1/3',sell:'1차 21~23만원(2~3월)에 절반 → 2차 28~30만원(2027년 2분기) → 나머지는 2027년 3분기까지 정리',tp:210000,stop:155000,when:'1차 2027년 2~3월, 2차 2027년 2분기'},kb:{w:.3,first:1/3,firstTxt:'급락 구간에서 1/3씩 2~3회',rest:'추가 하락 때 나머지 분할',sell:'15.5~18만원에서 나눠 매도. 배당기준일(2~3월) 확인 뒤 배당 받고 팔지 판단',tp:155000,stop:122000,when:'2027년 2~3월 배당기준일 전후'},hanwha:{w:.2,first:1/2,firstTxt:'60만원대 초중반으로 내려오면 1/2',rest:'조정 확인 후 나머지 1/2',sell:'85~90만원에서 매도(장기 목표 130만원)',tp:850000,stop:552000,when:'목표가 도달 시(시기는 추가 수주 소식 보고 판단)'}};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const priceOf=s=>{const m=String(s?.price||'').replace(/,/g,'').match(/\d+/);return m?Number(m[0]):0};
+let mode='long';
+const MODES={short:{name:'단타',desc:'1~2주 안에 짧게 사고파는 방식입니다. 다음 주 눌림에서 한 번에 사고, <b>5~10거래일 안에 +7% 오르면 매도, -5% 빠지면 손절, 2주 안에 안 오르면 늦어도 1월 첫째 주에 정리</b>를 기본 규칙으로 계산했습니다. 세 팀의 공식 의견이 아니라 현황판의 계산 규칙이고, 외국인 매도가 이어지는 지금은 흔들림이 큽니다.'},
+long:{name:'장기',desc:'세 팀이 합의한 계획 그대로입니다. <b>12월 말~1월에 2~3번 나눠 사고, 2027년 2~3월 1차 매도, 2분기 2차 매도</b>로 늦어도 3분기까지 정리합니다.'},
+wait:{name:'관망',desc:'지금은 사지 않고 현금으로 기다립니다. <b>외국인 3일 연속 순매수 + 코스피 5,000 유지</b>가 확인되거나 아래 가격까지 내려오면 그때 1차로 살 수량을 미리 계산해 둡니다. 산 뒤에는 장기와 같은 일정으로 팝니다.'}};
+const WAIT={samsung:{at:165000,txt:'16.5만원 근처로 밀리면'},kb:{at:130000,txt:'13만원 아래 급락 시'},hanwha:{at:610000,txt:'60만원대 초중반(61만원 이하)'}};
+function drawCalc(){
+  document.querySelectorAll('#style button').forEach(b=>{b.classList.toggle('on',b.dataset.s===mode);b.setAttribute('aria-pressed',b.dataset.s===mode)});
+  const amt=Number(String($('amt').value).replace(/[^\d]/g,''))||0,cash=Number($('cash').value)||.4;
+  const md=`<p class="cmode">${MODES[mode].desc}</p>`;
+  if(!amt){$('cout').innerHTML=md+'<p class="cnote">금액을 넣으면 계산 결과가 여기에 나옵니다.</p>';return}
+  const alloc=meta.alloc||ALLOC,inv=amt*(1-cash);let first=0,spent=0,G=0,Lo=0,B=0;
+  const rows=(meta.picks||[]).map(p=>{const a=alloc[p.id];const s=stocks.find(z=>z.id===p.id);let pr=priceOf(s);if(!a||!pr)return'';
+    const money=inv*a.w;let buyTxt,sellTxt,tp,stop,fq,tot,qlab='이번 1차 수량',when=a.when;
+    if(mode==='short'){tot=Math.floor(money/pr);fq=tot;tp=Math.round(pr*1.07/100)*100;stop=Math.round(pr*.95/100)*100;buyTxt='다음 주 장중 눌림(전일 대비 -1~2%)에서 한 번에 매수';sellTxt=`${won(tp)}(+7%) 도달 시 전량 매도, 2주 안에 안 오르면 정리`;when='매수 후 5~10거래일 안 (늦어도 1월 첫째 주)';}
+    else if(mode==='wait'){const w=WAIT[p.id]||{at:pr,txt:'조건 충족 시'};pr=w.at;tot=Math.floor(money/pr);fq=Math.floor(money*a.first/pr);tp=a.tp;stop=a.stop;qlab='조건 오면 1차 수량';buyTxt=`지금은 매수 안 함 → ${w.txt} 또는 매수 시작 신호 때 1차`;sellTxt=a.sell;when='산 뒤로는 장기와 같은 일정: '+a.when;}
+    else{tot=Math.floor(money/pr);fq=Math.floor(money*a.first/pr);tp=a.tp;stop=a.stop;buyTxt=`${a.firstTxt} → ${a.rest}`;sellTxt=a.sell;}
+    if(mode!=='wait'){first+=fq*pr;spent+=tot*pr}
+    const short=tot===0?`<small>1주 ${won(pr)}, 금액 부족</small>`:(fq===0?`<small>나눠 사기엔 금액이 적어 조건 오면 ${tot}주 한 번에</small>`:'');
+    const gain=tot*(tp-pr),loss=tot*(pr-stop);G+=gain;Lo+=loss;B+=tot*pr;
+    return`<div class="crow"><div class="n"><b>${esc(s?.name||p.name)}</b><small>${mode==='wait'?'기다릴 가격':'기준가'} ${won(pr)} · 비중 ${Math.round(a.w*100)}%</small></div>
+      <div data-l="배정 금액"><b>${won(money)}</b><small style="display:block;font-size:12.5px;color:#6b7385">총 목표 ${tot}주</small></div>
+      <div class="q" data-l="${qlab}"><b>${fq}주</b>${short||`<small>${won(fq*pr)}</small>`}</div>
+      <div class="t" data-l="언제 살까"><span class="tb1">매수</span>${esc(buyTxt)}</div>
+      <div class="t" data-l="언제 팔까"><span class="tb2">매도</span><strong class="wh">${esc(when||'')}</strong>${esc(sellTxt||'')}${tot&&tp?`<span class="pl"><em class="g">목표가 ${won(tp)} 도달 시 +${won(gain)}</em><em class="l">손절 ${won(stop)} 이탈 시 -${won(loss)}</em></span>`:''}</div></div>`}).join('');
+  const s2=mode==='wait'?`<div><span>투자에 쓸 금액</span><b>${won(inv)}</b></div><div><span>지금 살 금액</span><b>0원</b></div><div><span>지금 현금</span><b>${won(amt)}</b></div>`:`<div><span>투자에 쓸 금액</span><b>${won(inv)}</b></div><div><span>${mode==='short'?'이번에 살 금액':'이번 1차로 살 금액'}</span><b>${won(first)}</b></div><div><span>남겨 둘 현금</span><b>${won(amt-(mode==='short'?first:spent))}</b></div>`;
+  const pct=v=>B?(v/B*100).toFixed(1)+'%':'-';
+  const per={short:'1~2주 안',long:'2027년 2~3분기까지',wait:'매수 후 2027년 2~3분기까지'}[mode];
+  const pl=`<div class="cpl"><div class="g"><span>목표가에 팔면 예상 수익 · ${per}</span><b>+${won(G)}</b><small>투자금 대비 +${pct(G)}</small></div><div class="l"><span>손절가에 팔면 예상 손실</span><b>-${won(Lo)}</b><small>투자금 대비 -${pct(Lo)}</small></div></div>`;
+  $('cout').innerHTML=md+`<div class="csum">${s2}</div>`+pl+`
+    <div class="ctab"><div class="crow h"><div>종목</div><div>배정 금액</div><div>${mode==='wait'?'조건 오면 1차 수량':'이번 1차 수량'}</div><div>언제 살까</div><div>언제 팔까</div></div>${rows}</div>
+    <p class="cnote">비중은 세 팀 종합 의견 기준입니다(강력 추천 삼성전자 50%, KB금융 30%, 한화에어로 20%). 예상 수익·손실은 총 목표 수량을 모두 기준가에 사서 목표가(장기는 1차 목표가) 또는 손절가에 전부 판다고 가정한 대략적인 값이며 수수료·세금은 빠져 있고, 실제 주문 가격이 다르면 달라집니다. 입력한 금액은 이 기기에만 남고 저장·공유되지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>`;
+}
+$('style').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;mode=b.dataset.s;try{localStorage.setItem('sb-mode',mode)}catch(x){}drawCalc()});
+try{const m=localStorage.getItem('sb-mode');if(MODES[m])mode=m}catch(x){}
+$('amt').addEventListener('input',e=>{const d=e.target.value.replace(/[^\d]/g,'');e.target.value=d?Number(d).toLocaleString('ko-KR'):'';try{localStorage.setItem('sb-amt',d)}catch(x){}drawCalc()});
+$('cash').addEventListener('change',()=>{try{localStorage.setItem('sb-cash',$('cash').value)}catch(x){}drawCalc()});
+$('calc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=Number($('amt').value.replace(/[^\d]/g,''))||0;const n=v+Number(b.dataset.a);$('amt').value=n.toLocaleString('ko-KR');try{localStorage.setItem('sb-amt',String(n))}catch(x){}drawCalc()});
+try{const a=localStorage.getItem('sb-amt');if(a)$('amt').value=Number(a).toLocaleString('ko-KR');const c=localStorage.getItem('sb-cash');if(c)$('cash').value=c}catch(x){}
+function drawAll(){drawHead();drawPicks();drawMx();drawTl();drawFeed();drawCalc()}
 
 const stOpts='<option value="">의견 없음</option>'+ST.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 ['eBs','eSs','eNs'].forEach(i=>$(i).innerHTML=stOpts);
