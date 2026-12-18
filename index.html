@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주식 세 팀 현황판</title>
+<meta name="claude:search" content="매수팀, 매도팀, 중립팀 세 팀이 국내 주식 종목을 두고 토론한 결과를 한 화면에 보여 주는 업무용 현황판입니다. 맨 위에 지수 타일과 다음 주 추천 3종목 카드, 가운데에 종목별 세 팀 의견 비교표, 아래에 일정과 의견·질문 칸이 있습니다. 종목을 눌러 내용을 고치고, 의견을 남기고, Claude에게 질문할 수 있습니다. 관리자 대시보드, 상황판, 모니터용 보드입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+--navy:#24305e;--navy2:#3a4a8c;
+--bg:light-dark(#f6f4fb,#0f1220);--card:light-dark(#ffffff,#181c2e);--ink:light-dark(#1b2131,#e9ebf3);--sub:light-dark(#6b7385,#9aa1b5);--line:light-dark(#eceaf2,#2a2f45);--soft:light-dark(#f6f4fb,#20253a);
+--up:#e5484d;--upS:light-dark(#fdecec,#3a1c22);--upT:light-dark(#c7282e,#ff8a8e);
+--dn:#2f6fe4;--dnS:light-dark(#e8f0fe,#172744);--dnT:light-dark(#1f56c0,#8db4ff);
+--nt:#c27a00;--ntS:light-dark(#fff3dc,#3a2c12);--ntT:light-dark(#9a5f00,#ffc861);
+--ok:#12805c;--brand:#e8572a;
+--r:18px;--sh:0 1px 2px rgba(20,30,60,.05),0 6px 18px rgba(20,30,60,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 90% -10%,light-dark(#ffe9dc,#2a1d2a) 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,light-dark(#e4ecff,#16223f) 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.55 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;letter-spacing:-.2px;overflow-x:clip}
+b,.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.4px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--navy);color:#fff;font-weight:600}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.tr:focus-visible,.pk:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+select,input,textarea{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;min-height:84px}
+header{min-height:64px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 22px;background:linear-gradient(100deg,#24305e,#3a4a8c 70%,#5b4b9a);color:#fff}
+.logo{font-size:19px;font-weight:800;letter-spacing:.3px}.logo b{color:#ff8a5c}
+.htitle{opacity:.9;font-weight:600}
+.stage{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px}
+.sp{flex:1}
+.asof{opacity:.8;font-size:13px}
+.wrap{max-width:1720px;margin:0 auto;padding:24px 28px 36px;display:grid;gap:24px}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 20px;position:relative}
+.tile::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--tc,var(--line))}
+.tile .lab{font-size:13px;color:var(--sub);font-weight:600}
+.tile .v{font-size:26px;font-weight:800;line-height:1.25;margin-top:2px}
+.tile .c{font-size:13px;font-weight:700}
+.tile.wide .v{font-size:17px;line-height:1.35;margin-top:4px}
+.u{color:var(--upT)}.d{color:var(--dnT)}
+/* cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:24px 26px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.ch h2{font-size:20px;display:flex;align-items:center;gap:8px}
+.ch .hint{color:var(--sub);font-size:13px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--sub)}
+/* picks */
+.picks{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+@media(max-width:1100px){.picks{grid-template-columns:minmax(0,1fr)}}
+.pk{border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;cursor:pointer;background:var(--card)}
+.pk:hover{border-color:var(--navy2)}
+.pk.strong{border:2px solid var(--up);background:linear-gradient(180deg,var(--upS),var(--card) 55%)}
+.pk .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pk .rk{font-size:13px;font-weight:800;color:var(--sub)}
+.pk .nm{font-size:22px;font-weight:800}
+.pk .pr{font-size:15px;color:var(--sub);font-weight:600}
+.pk .tag{margin-left:auto}
+.tag.s{background:var(--up);color:#fff}.tag.c{background:var(--soft);color:var(--ink)}
+.pk p{margin:0;font-size:14.5px;line-height:1.65;word-break:keep-all}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.tb span{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:8px}
+.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:auto}
+.when div{border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.6}
+.when .b{background:var(--upS)}.when .s{background:var(--dnS)}
+.when b{display:block;font-size:12.5px;margin-bottom:2px}
+.when .b b{color:var(--upT)}.when .s b{color:var(--dnT)}
+.foot{margin:12px 0 0;font-size:13.5px;color:var(--sub)}
+.foot b{color:var(--ink)}
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(160px,.8fr) repeat(3,minmax(0,1.3fr)) minmax(170px,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mx .th{padding:16px 20px;font-weight:800;font-size:16px;display:flex;flex-direction:column;gap:6px}
+.mx .th small{font-weight:500;font-size:13px;line-height:1.5;opacity:.92}
+.th.b{background:var(--up);color:#fff}.th.s{background:var(--dn);color:#fff}.th.n{background:var(--nt);color:#fff}.th.x{background:var(--navy);color:#fff}
+.tr{display:contents;cursor:pointer}
+.tr>div{padding:20px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tr>div:first-child{border-left:0}
+.tr:nth-of-type(odd)>div{background:light-dark(#fbfaff,#1b2034)}
+.tr:hover>div{background:var(--soft)}
+.sn b{display:block;font-size:18px;font-weight:800;margin-bottom:2px}
+.sn span{font-size:13px;color:var(--sub)}
+.sn .rec{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:#fff;background:var(--brand);padding:2px 10px;border-radius:99px}
+.cell .st{display:inline-block;font-size:14px;font-weight:800;padding:5px 12px;border-radius:8px;margin-bottom:10px}
+.cell p{margin:0;font-size:14px;line-height:1.65;color:var(--ink);word-break:keep-all}
+.cell.none{color:var(--sub);font-size:13.5px;display:flex;align-items:center}
+.s2{background:var(--up);color:#fff}.s1{background:var(--upS);color:var(--upT)}.s0{background:var(--soft);color:var(--sub)}.sm1{background:var(--dnS);color:var(--dnT)}.sm2{background:var(--dn);color:#fff}
+.vd .lb{font-weight:800;font-size:15px}
+.meter{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--dnS),var(--soft) 50%,var(--upS));margin:12px 7px}
+.meter i{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.vd p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.6;word-break:keep-all}
+@media(max-width:900px){.mx{grid-template-columns:minmax(0,1fr)}.mx .th{display:none}.tr{display:block}.tr>div{border-left:0;padding:14px 16px}.tr>div:first-child{border-top:8px solid var(--soft)}.cell::before{content:attr(data-t);display:block;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:6px}}
+/* bottom */
+.bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.bottom{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.tl li:last-child{border-bottom:0}
+.tl b{color:var(--navy2);font-size:14px}
+:root[data-theme=dark] .tl b{color:#9fb0ff}
+.tl span{font-size:14px}
+.form{display:grid;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.feed{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-height:520px;overflow:auto}
+.feed li{background:var(--soft);border-radius:12px;padding:10px 12px}
+.feed .meta{font-size:12.5px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.feed .k{font-weight:800}.feed .k.q{color:var(--ok)}.feed .k.e{color:var(--brand)}
+.feed .txt{white-space:pre-wrap;margin:3px 0 0;font-size:14px}
+.feed .ans{background:var(--card);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:14px;margin-top:8px;border:1px solid var(--line)}
+.feed .ans a{color:var(--navy2);font-size:12.5px;margin-right:8px}
+.lnk{background:none;color:var(--sub);min-height:30px;padding:0 6px;font-size:12.5px;font-weight:500;margin-left:auto}
+.status{font-size:13px;color:var(--sub);min-height:20px}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.empty{background:var(--soft);border-radius:12px;padding:18px;color:var(--sub);font-size:14px;text-align:center}
+footer{max-width:1720px;margin:0 auto;padding:0 20px 24px;color:var(--sub);font-size:12.5px}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(1040px,96vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(20,30,60,.3)}
+dialog::backdrop{background:rgba(20,26,50,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:linear-gradient(100deg,#24305e,#3a4a8c);color:#fff;position:sticky;top:0;z-index:2}
+.dh h2{font-size:19px}
+.dh button{background:rgba(255,255,255,.15)}
+.db{padding:18px 20px;display:grid;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.g3{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start;border-top:4px solid}
+.col.b{background:var(--upS);border-color:var(--up)}.col.s{background:var(--dnS);border-color:var(--dn)}.col.n{background:var(--ntS);border-color:var(--nt)}
+.col h3{font-size:15px}
+label{font-size:12.5px;color:var(--sub);font-weight:600;display:grid;gap:4px}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">주식<b>대박</b></span><span class="htitle">세 팀 현황판</span><span class="stage" id="stage">진행 중</span>
+  <span class="sp"></span><span class="asof" id="asof"></span>
+</header>
+
+<div class="wrap">
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card">
+    <div class="ch"><h2 id="picksTitle">다음 주 추천 3종목</h2><span class="hint">세 팀 토론 종합 · 카드를 누르면 상세</span></div>
+    <div class="picks" id="picks"></div>
+    <p class="foot" id="next"></p>
+  </section>
+
+  <section class="card">
+    <div class="ch"><h2>세 팀 의견 비교</h2><span class="hint">종목을 누르면 세 팀 주장 전문을 보고 고칠 수 있습니다</span></div>
+    <div class="mx" id="mx"></div>
+  </section>
+
+  <div class="bottom">
+    <section class="card">
+      <div class="ch"><h2>일정과 매매 신호</h2></div>
+      <ul class="tl" id="tl"></ul>
+    </section>
+    
+  </div>
+</div>
+<div hidden><form id="nf"><select id="nKind"></select><select id="nTarget"></select><textarea id="nText"></textarea><div id="nStatus"></div></form><ul id="feed"></ul></div>
+<footer>세 팀 보고서의 기사·리포트를 바탕으로 한 토론 결과이며, 매매 판단과 책임은 본인에게 있습니다.<span id="conn"></span> · 읽기 전용 공유본</footer>
+
+<dialog id="dlg">
+  <form id="ef" method="dialog">
+    <div class="dh"><h2 id="eTitle">종목</h2><button type="button" id="eClose">닫기</button></div>
+    <div class="db">
+      <div class="g3">
+        <label>종목명<input id="eName"></label>
+        <label>현재가<input id="ePrice"></label>
+        <label>업종<input id="eSector"></label>
+      </div>
+      <div class="g3">
+        <div class="col b"><h3>매수팀</h3><label>입장<select id="eBs"></select></label><label>한 줄 요약<input id="eBt"></label><label>주장<textarea id="eBx" rows="7"></textarea></label></div>
+        <div class="col s"><h3>매도팀</h3><label>입장<select id="eSs"></select></label><label>한 줄 요약<input id="eSt"></label><label>주장<textarea id="eSx" rows="7"></textarea></label></div>
+        <div class="col n"><h3>중립팀</h3><label>입장<select id="eNs"></select></label><label>한 줄 요약<input id="eNt"></label><label>주장<textarea id="eNx" rows="7"></textarea></label></div>
+      </div>
+      <label>종합 의견<textarea id="eV" rows="3"></textarea></label>
+      <div class="two"><label>매수 시점<input id="eBuy"></label><label>매도 시점<input id="eSell"></label></div>
+      <p class="status" id="eStatus"></p>
+    </div>
+    <div class="df" hidden><button type="button" class="ghost" id="eAsk">이 종목 의견 남기기</button><button type="button" class="ghost" id="eCancel">취소</button><button type="button" id="eSave">저장</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=[[2,'적극 매수'],[1,'분할·조건부 매수'],[0,'관망'],[-1,'눌림 대기'],[-2,'매수 보류']];
+const TEAMS=[['buy','매수팀','b'],['sell','매도팀','s'],['neutral','중립팀','n']];
+const LEAD={buy:'매수해야 하는 이유',sell:'지금 사면 안 되는 이유',neutral:'어떻게 대응할지'};
+const SNAP={"meta": {"asof": "2026년 12월 18일(금) 장 마감 기준 · 모의 현황판", "dates": [{"what": "삼성전자 1차 매수 (17~18만원, 1/3)", "when": "12/21~30"}, {"what": "외국인 3일 연속 순매수 + 코스피 5,000 유지", "when": "매수 시작 신호"}, {"what": "삼성전자·하이닉스 4분기 잠정실적 → 2차 매수", "when": "1월 초"}, {"what": "미국 FOMC → 3차 매수 판단", "when": "1월 말"}, {"what": "KB 배당기준일 확인 · 삼성 1차 매도 21~23만원", "when": "2~3월"}, {"what": "삼성 2차 매도 28~30만원", "when": "2027 2분기"}], "market": [{"c": "-0.06%", "k": "코스피", "v": "5,150.48"}, {"c": "+0.47%", "k": "코스닥", "v": "746.92"}, {"c": "-2,949억", "k": "외국인", "v": "11일째 순매도"}, {"c": "+4,228억", "k": "기관", "v": "순매수"}], "next": "SK하이닉스(반도체 중복), 현대차(3~5% 눌림 대기), 삼성바이오(140만원대 초반 대기), 알테오젠(제외).", "picks": [{"buyWhen": "3분할: 12/21~30 17~18만원 1/3 → 1월 초 잠정실적 후 1/3(16.5만 근처면 앞당김) → 외국인 3일 연속 순매수 또는 1월 말 FOMC 후 1/3", "id": "samsung", "name": "삼성전자", "sellWhen": "1차 21~23만원(2~3월) → 2차 28~30만원(2027 2분기) → 나머지 트레일링, 2027 3분기까지 정리", "strong": true, "why": "세 팀이 모두 매수를 인정한 유일한 종목(매도팀은 조건부). 2027 영업이익 640조 전망, HBM 점유율 급등, 1월 주주환원안이 촉매. 손절은 종가 15.5만원."}, {"buyWhen": "급락 구간에서 2~3회 분할", "id": "kb", "label": "방어용 분할매수", "name": "KB금융", "sellWhen": "목표 15.5~18만원 · 손절 12.2만원", "why": "한 주 새 12% 넘게 빠져 주주환원율 약 9.6%. 반도체 변동성의 완충 역할. 배당기준일(2~3월) 꼭 확인."}, {"buyWhen": "60만원대 초중반에서 계획 금액의 1/2", "id": "hanwha", "label": "조건부 매수", "name": "한화에어로스페이스", "sellWhen": "목표 85~90만원(장기 130만원) · 손절 -12%", "why": "2027 영업이익 +27% 전망, 폴란드·호주·루마니아 인도와 추가 수주 대기. 업종 밸류 하락으로 눌린 구간."}], "picksTitle": "다음 주 추천 3종목", "signals": [{"color": "brand", "k": "매수 시작 조건", "v": "외국인 3일 연속 순매수 + 코스피 5,000 유지"}, {"color": "ok", "k": "권장 현금 비중", "v": "30~50% 유지, 2~3회 분할"}], "stage": "2단계 토론 완료 · 다음 주 추천 3종목 확정", "teamLead": {"buy": "이익은 그대로, 외국인 매도로 눌린 지금이 분할매수 시작 구간", "neutral": "한 번에 사지 말고 현금 30~40% 남긴 채 나눠서 진입", "sell": "외국인 이탈·금리 역전이 풀리기 전엔 신규 매수 서두르지 말 것"}}, "stocks": [{"name": "알테오젠", "order": 7, "plan": {"buy": "", "sell": ""}, "price": "-", "sector": "바이오(코스닥)", "teams": {"neutral": {"pick": true, "rank": 5, "score": 0, "stance": "비중 5% 이내", "summary": "적은 금액으로 조정 시에만", "text": "MSD 기술료 874억. 변동성이 커서 포트폴리오 5% 안팎, 급등 다음 날은 피함."}, "sell": {"pick": true, "rank": 5, "score": -2, "stance": "매수 보류", "summary": "PER 약 46배(추정), 특허 분쟁, 테마성 수급", "text": "할로자임 특허 분쟁, 엔허투 SC 1상 축소로 급락 이력, 52주 고점 대비 -57%. 바이오 강세는 테마성."}}, "verdict": "이번 추천에서 제외.", "id": "alteogen"}, {"name": "한화에어로스페이스", "order": 3, "plan": {"buy": "60만원대 초중반 1/2", "sell": "85~90만원(장기 130만원), 손절 -12%"}, "price": "약 627,000원", "sector": "방산", "teams": {"buy": {"pick": true, "rank": 4, "score": 1, "stance": "매수", "summary": "2027 영업이익 +27%, 추가 수주 대기, 목표 130만", "text": "폴란드 K9·천무 인도 확대, 호주 레드백·루마니아 K9 인도 시작. 폴란드 K9 3차·사우디·UAE·미국 자주포 수주 대기. 업종 밸류 하락으로 눌린 저점매수 구간."}}, "verdict": "조건부 추천. 60만원대 초중반 1/2 매수, 목표 85~90만원, 손절 -12%.", "id": "hanwha"}, {"name": "SK하이닉스", "order": 4, "plan": {"buy": "", "sell": ""}, "price": "1,225,000원", "sector": "반도체", "teams": {"buy": {"pick": true, "rank": 2, "score": 1, "stance": "매수", "summary": "HBM 점유율 합산 80%, 최저 목표가도 +30%", "text": "3분기 영업이익 83.3조(이익률 79.7%). 내년 영업이익 전망 464조. 목표가 160만~400만 원. 외국인 매도가 멈추면 가장 먼저 반등할 종목."}, "neutral": {"pick": true, "rank": 1, "score": 0, "stance": "관망(반도체 중복)", "summary": "1차 3분할안 → 2단계에서 삼성과 중복이라 관망", "text": "1차에서는 1/3씩 분할, 코스피 5,000 깨지면 보류를 제안. 2단계에서 반도체는 삼성전자 한 종목으로 묶기로 정리."}, "sell": {"pick": true, "rank": 1, "score": -2, "stance": "매수 보류", "summary": "이익↑인데 목표가↓, 자사주 매입 종료", "text": "2027 EPS 컨센서스 +17.5%인데 목표가 컨센서스 -11%. 번스타인 270만→160만. 외국인 순매도 1위, 자사주 매입 15일 무렵 종료. 사이클 고점 저PER 함정."}}, "verdict": "관망. 삼성전자와 사이클 리스크가 겹쳐 이번엔 제외.", "id": "hynix"}, {"name": "현대차", "order": 5, "plan": {"buy": "3~5% 조정 시 1차", "sell": ""}, "price": "약 270,000원", "sector": "자동차", "teams": {"buy": {"pick": true, "rank": 3, "score": 1, "stance": "매수", "summary": "로보택시 공급·EV 점유율 상승, KB 목표가 50만", "text": "Waymo 로보택시용 아이오닉5 공급, 2026년 EV 점유율이 오른 유일한 비중국 그룹. 반도체와 상관관계 낮아 분산 효과."}, "neutral": {"pick": true, "rank": 4, "score": -1, "stance": "눌림 대기", "summary": "급등일 추격 금지, 3~5% 밀리면 1차", "text": "로봇 기대감이 실적보다 앞서 있음. 3~5% 조정 시 조건부 1차 진입."}, "sell": {"pick": true, "rank": 3, "score": -1, "stance": "눌림 대기", "summary": "로봇 기대 선반영, 관세 15%, 원화 강세", "text": "로봇은 실적 확인 전 기대 단계. 미국 관세 15% 유지. 환율 1,340원대로 수출 마진 불리. 외국인 매도장에서 혼자 오른 종목은 차익매물이 몰리기 쉬움."}}, "verdict": "관망. 3~5% 눌림이 오면 재검토.", "id": "hyundai"}, {"name": "KB금융", "order": 2, "plan": {"buy": "급락 구간 2~3회 분할", "sell": "15.5~18만원, 손절 12.2만원"}, "price": "135,700원", "sector": "금융", "teams": {"buy": {"pick": true, "rank": 5, "score": 1, "stance": "매수", "summary": "12월 은행주 적기, 2027 환원율 60%대", "text": "한국투자증권 12월 은행주 비중확대 최선호주. 주주환원율 52%→58%→60%대 예상. 고배당 분리과세 요건 충족. 포트폴리오 방어주."}, "neutral": {"pick": true, "rank": 2, "score": 1, "stance": "분할 매수", "summary": "급락 분할매수, 환원율 약 9.6%, 배당기준일 확인", "text": "한 주 새 12% 넘게 하락. 방어용으로 나눠 매수. 배당기준일이 2~3월인 경우가 많아 꼭 확인. 대안 신한지주."}, "sell": {"pick": true, "rank": 4, "score": -2, "stance": "매수 보류", "summary": "급락 원인이 금리 역전(침체 신호)", "text": "2년물이 10년물보다 높은 금리 역전. 배당성향이 이미 높아 확대 여지 작음. 배당기준일 발표가 2월이라 그때까지 금리 위험 노출."}}, "verdict": "방어용 분할매수. 목표 15.5~18만원, 손절 12.2만원.", "id": "kb"}, {"name": "삼성전자", "order": 1, "plan": {"buy": "12/21~30 1/3 → 1월 초 실적 후 1/3 → 외국인 3일 순매수·FOMC 후 1/3", "sell": "21~23만원 1차 → 28~30만원 2차 → 2027 3분기까지 정리"}, "price": "178,100원", "sector": "반도체", "strong": true, "teams": {"buy": {"pick": true, "rank": 1, "score": 2, "stance": "적극 매수", "summary": "2027 영업이익 640조 전망, PER 약 2배, 1월 주주환원안 촉매", "text": "KB증권 2027 영업이익 640조 원 전망. HBM 점유율 1분기 21%→3분기 40%. 1월 실적발표에서 50~70조 원 주주환원안 예상. 포워드 PER 약 2배로 마이크론의 절반. 증권사 6곳 모두 톱픽."}, "neutral": {"pick": false, "score": 1, "stance": "3분할 매수", "summary": "현금 남기고 실적·FOMC 확인하며 나눠 진입", "text": "1월 초 잠정실적과 외국인 매도 중단을 확인하며 분할 진입. 반도체는 한 종목으로 묶어 비중 관리."}, "sell": {"pick": true, "rank": 2, "score": 0, "stance": "조건부 허용", "summary": "외국인 3일 연속 순매수 + 코스피 5,000 유지 시에만", "text": "번스타인 목표가 44만→23만(-48%). 외국인 순매도 2위. 중국 클라우드 수요 둔화, 메모리 현물가 약세. 하이닉스와 동시 보유는 분산이 안 됨. 2단계에서 매수 시작 조건 충족 시 조건부 허용으로 정리."}}, "verdict": "세 팀 합의 최우선 종목. 3분할 매수, 손절 종가 15.5만원.", "id": "samsung"}, {"name": "삼성바이오로직스", "order": 6, "plan": {"buy": "140만원대 초반", "sell": ""}, "price": "-", "sector": "바이오", "teams": {"neutral": {"pick": true, "rank": 3, "score": 0, "stance": "하락 시 소량", "summary": "140만원대 초반까지 내려오면 분할", "text": "장기 위탁생산 계약으로 매출 확보, 3분기 매출 +18.5%. 15일 -6.25% 등 변동성 확대, 가격 부담."}}, "verdict": "대기. 140만원대 초반 하락 시 재검토.", "id": "sbio"}]};let meta=SNAP.meta,stocks=SNAP.stocks,notes=[],db=null,cur=null;
+const has=t=>t&&t.score!==null&&t.score!==undefined&&t.score!=='';
+const sc=v=>({2:'s2',1:'s1',0:'s0','-1':'sm1','-2':'sm2'}[String(v)]||'s0');
+const avg=s=>{const v=TEAMS.map(t=>s.teams?.[t[0]]).filter(has).map(x=>Number(x.score));return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+const vlab=a=>a>=1?'매수 우위':a>0.2?'약한 매수':a>-0.2?'팽팽':a>-1?'약한 보류':'보류 우위';
+const sign=c=>/^\+/.test(c)?'u':/^-/.test(c)?'d':'';
+
+function drawHead(){
+  $('stage').textContent=meta.stage||'진행 중';$('asof').textContent=meta.asof||'';
+  const m=(meta.market||[]).map((x,i)=>`<div class="tile" style="--tc:${['#3a4a8c','#5b4b9a','#2f6fe4','#e5484d'][i%4]}"><div class="lab">${esc(x.k)}</div><div class="v">${esc(x.v)}</div><div class="c ${sign(x.c)}">${esc(x.c)}</div></div>`).join('');
+  const w=(meta.signals||[]).map(x=>`<div class="tile wide" style="--tc:${x.color==='brand'?'#e8572a':'#12805c'}"><div class="lab">${esc(x.k)}</div><div class="v">${esc(x.v)}</div></div>`).join('');
+  $('tiles').innerHTML=m+w;
+}
+function teamBadges(s){return TEAMS.map(([k,n])=>{const t=s?.teams?.[k];return has(t)?`<span class="${sc(t.score)}">${n} · ${esc(t.stance)}</span>`:''}).join('')}
+function drawPicks(){
+  const p=meta.picks||[];$('picksTitle').textContent=meta.picksTitle||'추천 3종목';
+  $('picks').innerHTML=p.length?p.map((x,i)=>{const s=stocks.find(z=>z.id===x.id);return`<div class="pk ${x.strong?'strong':''}" tabindex="0" data-id="${esc(x.id||'')}">
+    <div class="top"><span class="rk">${i+1}위</span><span class="nm">${esc(s?.name||x.name)}</span><span class="pr">${esc(s?.price||'')}</span><span class="badge tag ${x.strong?'s':'c'}">${x.strong?'매수 강력 추천':esc(x.label||'')}</span></div>
+    <div class="tb">${teamBadges(s)}</div>
+    <p>${esc(x.why)}</p>
+    <div class="when"><div class="b"><b>매수 시점</b>${esc(x.buyWhen||'-')}</div><div class="s"><b>매도 시점</b>${esc(x.sellWhen||'-')}</div></div></div>`}).join('')
+    :'<div class="empty">세 팀 토론이 끝나면 추천 종목과 매수·매도 시점이 여기에 올라옵니다.</div>';
+  $('next').innerHTML=meta.next?'<b>관망·보류</b> '+esc(meta.next):'';
+}
+function drawMx(){
+  const list=[...stocks].sort((a,b)=>(a.order??99)-(b.order??99));
+  const picked=new Set((meta.picks||[]).map(p=>p.id));
+  const head=`<div class="th x">종목</div>`+TEAMS.map(([k,n,c])=>`<div class="th ${c}">${n}<small>${esc(meta.teamLead?.[k]||LEAD[k])}</small></div>`).join('')+`<div class="th x">종합</div>`;
+  const rows=list.map(s=>{const a=avg(s);
+    const cells=TEAMS.map(([k,n])=>{const t=s.teams?.[k];return has(t)?`<div class="cell" data-t="${n}"><span class="st ${sc(t.score)}">${esc(t.stance)}</span><p>${esc(t.summary)}</p></div>`:`<div class="cell none" data-t="${n}">이 팀 후보 아님</div>`}).join('');
+    const col=a>0.2?'var(--up)':a<-0.2?'var(--dn)':'#8a90a2';
+    return`<div class="tr" tabindex="0" data-id="${esc(s.id)}"><div class="sn"><b>${esc(s.name)}</b><span>${esc([s.price,s.sector].filter(x=>x&&x!=='-').join(' · '))}</span>${picked.has(s.id)?'<br><span class="rec">추천</span>':''}</div>${cells}
+      <div class="vd"><span class="lb" style="color:${col}">${vlab(a)}</span><div class="meter"><i style="left:${(a+2)/4*100}%;background:${col}"></i></div><p>${esc(s.verdict)}</p></div></div>`}).join('');
+  $('mx').innerHTML=list.length?head+rows:'<div class="empty" style="grid-column:1/-1">세 팀 보고가 들어오면 채워집니다.</div>';
+  const sel=$('nTarget'),v=sel.value;sel.innerHTML='<option value="">전체</option>'+list.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');sel.value=v;
+}
+function drawTl(){const d=meta.dates||[];$('tl').innerHTML=d.map(x=>`<li><b>${esc(x.when)}</b><span>${esc(x.what)}</span></li>`).join('')||'<li><span>일정 없음</span></li>'}
+const fmt=t=>{try{return new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+function drawFeed(){
+  const nm=id=>stocks.find(s=>s.id===id)?.name||'전체';
+  $('feed').innerHTML=[...notes].sort((a,b)=>String(b.at).localeCompare(String(a.at))).map(n=>{
+    const k=n.kind==='질문'?'q':n.kind==='수정 요청'?'e':'';
+    const src=(n.sources||[]).filter(s=>/^https:\/\//.test(s.url||'')).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||'출처')}</a>`).join('');
+    return`<li><div class="meta"><span class="k ${k}">${esc(n.kind)}</span><span>${esc(nm(n.target))}</span><span>${esc(fmt(n.at))}</span>${n.status==='반영됨'?'<span class="badge">팀 반영됨</span>':''}<button class="lnk" data-del="${esc(n.id)}" type="button">지우기</button></div>
+    <div class="txt">${esc(n.text)}</div>${n.answer?`<div class="ans">${esc(n.answer)}${src?'<div>'+src+'</div>':''}</div>`:(n.status==='답변 중'?'<div class="ans">답변 작성 중…</div>':'')}</li>`}).join('');
+}
+function drawAll(){drawHead();drawPicks();drawMx();drawTl();drawFeed()}
+
+const stOpts='<option value="">의견 없음</option>'+ST.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+['eBs','eSs','eNs'].forEach(i=>$(i).innerHTML=stOpts);
+const F={buy:['eBs','eBt','eBx'],sell:['eSs','eSt','eSx'],neutral:['eNs','eNt','eNx']};
+function openStock(id){
+  const s=stocks.find(x=>x.id===id);if(!s)return;cur=id;
+  $('eTitle').textContent=s.name;$('eName').value=s.name||'';$('ePrice').value=s.price||'';$('eSector').value=s.sector||'';
+  for(const k in F){const t=s.teams?.[k]||{};const sel=$(F[k][0]);sel.value=has(t)?String(t.score):'';$(F[k][1]).value=t.summary||'';$(F[k][2]).value=t.text||''}
+  $('eV').value=s.verdict||'';$('eBuy').value=s.plan?.buy||'';$('eSell').value=s.plan?.sell||'';
+  document.querySelectorAll('#dlg input,#dlg select,#dlg textarea').forEach(e=>e.disabled=true);$('dlg').showModal();
+}
+const opener=e=>{const r=e.target.closest('[data-id]');if(r&&r.dataset.id)openStock(r.dataset.id)};
+for(const id of['mx','picks']){$(id).addEventListener('click',opener);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();opener(e)}})}
+$('eClose').onclick=$('eCancel').onclick=()=>$('dlg').close();
+$('eAsk').onclick=()=>{$('nTarget').value=cur||'';$('dlg').close();$('nText').focus()};
+$('eSave').onclick=async()=>{
+  if(!db){$('eStatus').textContent='저장소에 연결되지 않아 저장할 수 없습니다.';return}
+  const s=stocks.find(x=>x.id===cur);if(!s)return;
+  const o=JSON.parse(JSON.stringify(s));delete o.id;
+  o.name=$('eName').value.trim()||s.name;o.price=$('ePrice').value.trim();o.sector=$('eSector').value.trim();o.teams=o.teams||{};
+  for(const k in F){const t=o.teams[k]||{};const sv=$(F[k][0]).value,old=has(t)?String(t.score):'';
+    t.score=sv===''?null:Number(sv);if(sv!==old)t.stance=sv===''?'':ST.find(x=>String(x[0])===sv)[1];
+    t.summary=$(F[k][1]).value.trim();t.text=$(F[k][2]).value.trim();o.teams[k]=t}
+  o.verdict=$('eV').value.trim();o.plan={buy:$('eBuy').value.trim(),sell:$('eSell').value.trim()};o.editedAt=new Date().toISOString();o.editedBy='사용자';
+  $('eStatus').textContent='저장 중…';
+  try{await db.doc('stocks/'+cur).set(o);$('dlg').close()}catch(e){$('eStatus').textContent='저장하지 못했습니다: '+(e?.message||e)}
+};
+async function ask(note,id){
+  const sample=await window.claude?.use?.('sample');
+  if(!sample){await db.doc('notes/'+id).update({status:'저장됨',answer:'지금은 바로 답할 수 없어 질문만 저장했습니다. 다음 토론 때 팀이 답합니다.'});return}
+  const board={기준:meta.asof,단계:meta.stage,시장:meta.market,신호:meta.signals,일정:meta.dates,추천:meta.picks,관망:meta.next,종목:stocks.map(s=>({종목:s.name,가격:s.price,매수팀:s.teams?.buy,매도팀:s.teams?.sell,중립팀:s.teams?.neutral,종합:s.verdict,시점:s.plan}))};
+  const target=stocks.find(s=>s.id===note.target)?.name||'전체';
+  const prompt=`너는 국내 주식 토론 현황판의 도우미다. 매수팀·매도팀·중립팀의 토론 결과가 아래 JSON에 있다. 사용자의 질문에 한국어로, 쉬운 말로, 5~8문장 안에 답해라. 세 팀 의견이 갈리면 각 팀 입장을 짧게 나눠 말하고, 최신 시세나 뉴스가 필요하면 검색해서 날짜를 밝혀라. 확실하지 않은 숫자는 추정이라고 말해라. 마크다운 기호 없이 평문으로 써라. 마지막 줄에 '투자 판단과 책임은 본인에게 있습니다.'를 붙여라.\n\n현황판:${JSON.stringify(board)}\n\n질문 대상 종목: ${target}\n질문: ${note.text}`;
+  let web=false;try{web=!!(await sample.limits())?.webSearch}catch(e){}
+  try{const r=await sample(prompt,{webSearch:web,cache:false,modelTier:'default'});
+    await db.doc('notes/'+id).update({answer:r.text||'',sources:(r.sources||[]).slice(0,4).map(s=>({url:String(s.url||''),title:String(s.title||'')})),status:'답변됨'});
+  }catch(e){const msg=e?.code==='not_granted'?'질문 기능이 허용되지 않아 질문만 저장했습니다.':e?.code==='rate_limited'?'잠시 후 다시 물어봐 주세요. 질문은 저장했습니다.':'답변을 받지 못했습니다. 질문은 저장했습니다.';
+    await db.doc('notes/'+id).update({answer:msg,status:'저장됨'})}
+}
+$('nf').addEventListener('submit',async e=>{
+  e.preventDefault();const text=$('nText').value.trim();if(!text)return;
+  if(!db){$('nStatus').textContent='저장소에 연결되지 않아 남길 수 없습니다.';return}
+  const id='n'+Date.now()+Math.random().toString(36).slice(2,6);
+  const note={at:new Date().toISOString(),kind:$('nKind').value,target:$('nTarget').value,text,status:$('nKind').value==='질문'?'답변 중':'새 의견'};
+  $('nStatus').textContent='저장 중…';
+  try{await db.doc('notes/'+id).set(note);$('nText').value='';$('nStatus').textContent=note.kind==='질문'?'저장했습니다. 답변을 받는 중입니다.':'저장했습니다. 세 팀이 다음 토론에 반영합니다.';if(note.kind==='질문')ask(note,id).catch(()=>{})}
+  catch(err){$('nStatus').textContent='저장하지 못했습니다: '+(err?.message||err)}
+});
+$('feed').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!db)return;
+  if(b.dataset.armed){try{await db.doc('notes/'+b.dataset.del).delete()}catch(err){}}else{b.dataset.armed='1';b.textContent='한 번 더 누르면 삭제'}});
+
+drawAll();
+(async()=>{return;
+  const timer=setTimeout(()=>{$('conn').textContent=' · 저장소 연결이 늦어지고 있습니다.'},10000);
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);$('conn').textContent=' · 저장소에 연결되지 않아 읽기 전용입니다.';return}
+  db.doc('meta/board').onSnapshot(s=>{clearTimeout(timer);$('conn').textContent='';if(s.exists){meta=s.data();drawHead();drawPicks();drawMx();drawTl()}},()=>{});
+  db.collection('stocks').onSnapshot(s=>{clearTimeout(timer);if(s.docs.length||!s.metadata?.fromCache){stocks=s.docs.map(d=>({id:d.id,...d.data()}));drawPicks();drawMx();drawFeed()}},()=>{});
+  db.collection('notes').onSnapshot(s=>{notes=s.docs.map(d=>({id:d.id,...d.data()}));drawFeed()},()=>{});
+})();
+addEventListener('claude:export',e=>e.detail.setRows('#mx',stocks.map(s=>({종목:s.name,현재가:s.price,매수팀:s.teams?.buy?.stance||'',매도팀:s.teams?.sell?.stance||'',중립팀:s.teams?.neutral?.stance||'',종합:s.verdict||''}))));
+}
+</script>
+
+</body>
+</html>
