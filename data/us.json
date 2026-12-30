@@ -32,18 +32,18 @@
   "nvda": {
    "name": "엔비디아",
    "close": 140.11,
-   "rate": 0,
+   "rate": -1.23,
    "date": "2026-12-29",
-   "status": "PREOPEN"
+   "status": "CLOSE"
   },
   "mu": {
    "name": "마이크론",
    "close": 712.35,
-   "rate": 0,
+   "rate": -4.54,
    "date": "2026-12-29",
-   "status": "PREOPEN"
+   "status": "CLOSE"
   }
  },
  "missing": [],
- "updatedAt": "2026-12-30T01:56:35.405Z"
+ "updatedAt": "2026-12-30T07:48:03.147Z"
 }

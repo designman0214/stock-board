@@ -1,16 +1,78 @@
 {
- "date": "2026-12-29",
- "index": {"kospi": {"close": 5238.44, "rate": 1.93}, "kosdaq": {"close": 761.8, "rate": 3.27}},
+ "date": "2026-12-30",
+ "index": {
+  "kospi": {
+   "close": 5177.8,
+   "rate": -1.16
+  },
+  "kosdaq": {
+   "close": 779.11,
+   "rate": 2.27
+  }
+ },
  "flow": [
-  {"date": "2026-12-28", "foreign": 3483},
-  {"date": "2026-12-29", "foreign": -4151, "person": 5248}
+  {
+   "date": "2026-12-28",
+   "foreign": 3483
+  },
+  {
+   "date": "2026-12-29",
+   "foreign": -4151,
+   "person": 5248
+  },
+  {
+   "date": "2026-12-30",
+   "foreign": -2446,
+   "institution": -9294,
+   "person": 11507
+  }
  ],
- "streak": -1,
+ "streak": -2,
  "stocks": {
-  "samsung": {"close": 181100, "rate": 1.34, "zone": "buy"},
-  "hanwha": {"close": 777000, "prev": 735000, "rate": 5.71, "zone": "wait"},
-  "hynix": {"close": 1157000, "rate": 2.03, "zone": null}
+  "samsung": {
+   "close": 176100,
+   "prev": 181100,
+   "rate": -2.76,
+   "zone": "buy"
+  },
+  "kb": {
+   "close": 142200,
+   "prev": 144800,
+   "rate": -1.8,
+   "zone": "wait"
+  },
+  "hanwha": {
+   "close": 750000,
+   "prev": 777000,
+   "rate": -3.47,
+   "zone": "wait"
+  },
+  "hynix": {
+   "close": 1121000,
+   "prev": 1157000,
+   "rate": -3.11,
+   "zone": null
+  },
+  "hyundai": {
+   "close": 317000,
+   "prev": 318000,
+   "rate": -0.31,
+   "zone": null
+  },
+  "sbio": {
+   "close": 1588000,
+   "prev": 1467000,
+   "rate": 8.25,
+   "zone": null
+  },
+  "alteogen": {
+   "close": 190200,
+   "prev": 188600,
+   "rate": 0.85,
+   "zone": null
+  }
  },
  "review": [],
- "missing": ["첫 값은 12/29 보고에서 옮겨 적음"]
+ "missing": [],
+ "updatedAt": "2026-12-30T07:48:01.069Z"
 }
