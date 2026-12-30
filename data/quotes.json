@@ -30,9 +30,9 @@
  "streak": -2,
  "stocks": {
   "samsung": {
-   "close": 176100,
+   "close": 176200,
    "prev": 181100,
-   "rate": -2.76,
+   "rate": -2.71,
    "zone": "buy"
   },
   "kb": {
@@ -74,5 +74,5 @@
  },
  "review": [],
  "missing": [],
- "updatedAt": "2026-12-30T07:48:01.069Z"
+ "updatedAt": "2026-12-30T07:48:37.237Z"
 }
