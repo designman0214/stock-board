@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-29",
+ "items": {
+  "nasdaq": {
+   "name": "나스닥",
+   "close": 24936.33,
+   "rate": -0.62,
+   "date": "2026-12-29",
+   "status": "CLOSE"
+  },
+  "sp500": {
+   "name": "S&P500",
+   "close": 7393.4,
+   "rate": -0.34,
+   "date": "2026-12-29",
+   "status": "CLOSE"
+  },
+  "dow": {
+   "name": "다우",
+   "close": 50455.94,
+   "rate": -0.05,
+   "date": "2026-12-29",
+   "status": "CLOSE"
+  },
+  "sox": {
+   "name": "필라델피아 반도체",
+   "close": 9634.8,
+   "rate": -1.94,
+   "date": "2026-12-29",
+   "status": "CLOSE"
+  },
+  "nvda": {
+   "name": "엔비디아",
+   "close": 140.11,
+   "rate": 0,
+   "date": "2026-12-29",
+   "status": "PREOPEN"
+  },
+  "mu": {
+   "name": "마이크론",
+   "close": 712.35,
+   "rate": 0,
+   "date": "2026-12-29",
+   "status": "PREOPEN"
+  }
+ },
+ "missing": [],
+ "updatedAt": "2026-12-30T01:56:35.405Z"
+}
