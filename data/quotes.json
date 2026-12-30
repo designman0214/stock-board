@@ -22,9 +22,9 @@
   },
   {
    "date": "2026-12-30",
-   "foreign": -2446,
-   "institution": -9294,
-   "person": 11507
+   "foreign": -2408,
+   "institution": -9307,
+   "person": 11490
   }
  ],
  "streak": -2,
@@ -74,5 +74,5 @@
  },
  "review": [],
  "missing": [],
- "updatedAt": "2026-12-30T07:48:37.237Z"
+ "updatedAt": "2026-12-30T14:43:39.749Z"
 }
