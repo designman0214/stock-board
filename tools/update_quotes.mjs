@@ -29,6 +29,20 @@ export function parseQuote(j, {limit = Infinity} = {}) {
   return {close, prev, rate, date: dateOf(j.localTradedAt), status: j.marketStatus};
 }
 
+// 한국거래소 정규장 종가. 네이버의 closePrice는 장 마감 뒤에도 시간외·대체거래소 거래로 바뀌므로,
+// 마감 동시호가가 체결되는 15:30 분봉 가격을 쓴다. basic의 전일 값(prev)은 정규장 종가다.
+export function regularClose(basic, bars, date) {
+  const q = parseQuote(basic, {limit: 30.1});
+  if (q.date !== date) throw new Error(`날짜 다름 ${q.date}`);
+  const at = date.replaceAll('-', '') + (basic.stockExchangeType?.endTime ?? '1530') + '00';
+  const bar = Array.isArray(bars) && bars.find(b => String(b.localDateTime) === at);
+  if (!bar) throw new Error('정규장 종가 분봉 없음');
+  const close = num(bar.currentPrice ?? bar.closePrice), rate = Math.round((close - q.prev) / q.prev * 1e4) / 100;
+  if (close <= 0 || Math.abs(rate) > 30.1) throw new Error(`가격 이상: ${close}`);
+  return {close, prev: q.prev, rate};
+}
+export const kstDate = d => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+
 export function zoneOf(close, p) {
   if (!p?.zone) return null;
   if (close <= p.stop) return 'stop';
@@ -58,9 +72,10 @@ async function get(url) {
   }
 }
 
-export async function buildKr({fetchJson, plan, old}) {
+export async function buildKr({fetchJson, plan, old, now = new Date()}) {
   const kospi = parseQuote(await fetchJson(`${M}/index/KOSPI/basic`));
   if (kospi.status !== 'CLOSE') return {skip: `장이 아직 끝나지 않음(${kospi.status})`};
+  if (kospi.date !== kstDate(now)) return {skip: `오늘 장이 없음(마지막 시세 ${kospi.date})`};
   if (old && kospi.date < old.date) return {skip: '저장된 값보다 오래된 시세'};
   const date = kospi.date, missing = [];
   const same = old?.date === date ? old : null; // 같은 날 다시 돌면 이미 받은 값은 지킨다
@@ -84,9 +99,9 @@ export async function buildKr({fetchJson, plan, old}) {
   const stocks = {};
   for (const [id, p] of Object.entries(plan.stocks)) {
     try {
-      const q = parseQuote(await fetchJson(`${M}/stock/${p.code}/basic`), {limit: 30.1});
-      if (q.date !== date) throw new Error(`날짜 다름 ${q.date}`);
-      stocks[id] = {close: q.close, prev: q.prev, rate: q.rate, zone: zoneOf(q.close, p)};
+      const basic = await fetchJson(`${M}/stock/${p.code}/basic`), d = date.replaceAll('-', '');
+      const q = regularClose(basic, await fetchJson(`${A}/chart/domestic/item/${p.code}/minute?startDateTime=${d}1500&endDateTime=${d}1700`), date);
+      stocks[id] = {...q, zone: zoneOf(q.close, p)};
     } catch (e) {
       if (same?.stocks[id]) stocks[id] = same.stocks[id];
       else missing.push(`${p.name}: ${e.message}`);
@@ -112,7 +127,7 @@ const US = {nasdaq: ['나스닥', 'index/.IXIC'], sp500: ['S&P500', 'index/.INX'
 export async function buildUs({fetchJson}) {
   const items = {}, missing = [];
   for (const [id, [name, path]] of Object.entries(US)) {
-    try { const q = parseQuote(await fetchJson(`${A}/${path}/basic`)); items[id] = {name, close: q.close, rate: q.rate, date: q.date, status: q.status}; }
+    try { const q = parseQuote(await fetchJson(`${A}/${path}/basic`)); if (q.status === 'PREOPEN') throw new Error('개장 전이라 등락률 없음'); items[id] = {name, close: q.close, rate: q.rate, date: q.date, status: q.status}; }
     catch (e) { missing.push(`${name}: ${e.message}`); }
   }
   if (!Object.keys(items).length) throw new Error(missing.join('\n'));
