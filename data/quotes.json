@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-29",
+ "index": {"kospi": {"close": 5238.44, "rate": 1.93}, "kosdaq": {"close": 761.8, "rate": 3.27}},
+ "flow": [
+  {"date": "2026-12-28", "foreign": 3483},
+  {"date": "2026-12-29", "foreign": -4151, "person": 5248}
+ ],
+ "streak": -1,
+ "stocks": {
+  "samsung": {"close": 181100, "rate": 1.34, "zone": "buy"},
+  "hanwha": {"close": 777000, "prev": 735000, "rate": 5.71, "zone": "wait"},
+  "hynix": {"close": 1157000, "rate": 2.03, "zone": null}
+ },
+ "review": [],
+ "missing": ["첫 값은 12/29 보고에서 옮겨 적음"]
+}
