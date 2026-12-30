@@ -8,7 +8,7 @@ on:
     - cron: '23 21 * * 1-5' # 06:23 KST(화~토), 미국 시세
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency: quotes
 jobs:
   quotes:
@@ -16,11 +16,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with: {ref: claude/project-thread-q9xmwe}
+        with: {ref: main}
       - name: 국내 시세
         if: github.event.schedule != '23 21 * * 1-5'
         run: node tools/update_quotes.mjs kr
       - name: 미국 시세
         if: github.event.schedule == '23 21 * * 1-5' || github.event_name == 'workflow_dispatch'
         run: node tools/update_quotes.mjs us
-      - run: cat data/quotes.json data/us.json
+      - name: 저장
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm '시세 자동 갱신'
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done; exit 1
