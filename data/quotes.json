@@ -30,39 +30,39 @@
  "streak": -2,
  "stocks": {
   "samsung": {
-   "close": 176200,
+   "close": 176100,
    "prev": 181100,
-   "rate": -2.71,
+   "rate": -2.76,
    "zone": "buy"
   },
   "kb": {
-   "close": 142200,
+   "close": 142400,
    "prev": 144800,
-   "rate": -1.8,
+   "rate": -1.66,
    "zone": "wait"
   },
   "hanwha": {
-   "close": 750000,
+   "close": 752000,
    "prev": 777000,
-   "rate": -3.47,
+   "rate": -3.22,
    "zone": "wait"
   },
   "hynix": {
-   "close": 1121000,
+   "close": 1124000,
    "prev": 1157000,
-   "rate": -3.11,
+   "rate": -2.85,
    "zone": null
   },
   "hyundai": {
-   "close": 317000,
+   "close": 317500,
    "prev": 318000,
-   "rate": -0.31,
+   "rate": -0.16,
    "zone": null
   },
   "sbio": {
-   "close": 1588000,
+   "close": 1591000,
    "prev": 1467000,
-   "rate": 8.25,
+   "rate": 8.45,
    "zone": null
   },
   "alteogen": {
